@@ -17,6 +17,15 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 
+	<?php $vsc_favicon = get_template_directory_uri() . '/images/favicon'; ?>
+	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon.ico' ); ?>" sizes="48x48">
+	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon.svg' ); ?>" type="image/svg+xml">
+	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon-32x32.png' ); ?>" type="image/png" sizes="32x32">
+	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon-16x16.png' ); ?>" type="image/png" sizes="16x16">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( $vsc_favicon . '/apple-touch-icon.png' ); ?>" sizes="180x180">
+	<link rel="manifest" href="<?php echo esc_url( $vsc_favicon . '/site.webmanifest' ); ?>">
+	<meta name="theme-color" content="#004E38">
+
 	<?php wp_head(); ?>
 </head>
 
