@@ -28,12 +28,18 @@
   padding: u(52) u(31) u(57) u(38);
   border-radius: u(25);
   background-color: $vert-pale;
-  transition: transform .5s $ease, box-shadow .5s $ease;
+  transition: transform .5s $ease, box-shadow .5s $ease, background-color .35s $ease, color .35s $ease;
 
   @include survol {
     &:hover {
       transform: translateY(-8px);
       box-shadow: 0 24px 48px rgba(31, 58, 64, .14);
+      background-color: $vert;
+      color: $blanc;
+      .service__numero { border-color: $bordures; }
+      .service__texte { color: $blanc; }
+      .btn { background-color: $blanc; color: $texte; }
+      .btn:hover { background-color: $vert-pale; }
     }
   }
 
@@ -47,6 +53,7 @@
     min-height: u(41);
     border: 1px solid $texte;
     border-radius: 100px;
+    transition: border-color .35s $ease;
   }
   &__titre { @include texte(22, 30, 17); margin-top: u(23); max-width: u(338); }
   &__texte {
@@ -54,6 +61,7 @@
     max-width: u(325);
     margin: var(--ecart) 0 u(24);
     color: $texte-secondaire;
+    transition: color .35s $ease;
   }
   .btn { width: u(196); margin-top: auto; padding-inline: 0; }
 
@@ -62,13 +70,6 @@
   &:nth-child(2) { --ecart: #{u(10)}; margin-left: u(22); .service__titre { max-width: u(318); } }
   &:nth-child(3) { --ecart: #{u(11)}; margin-left: u(20); padding-right: u(27); .service__titre { max-width: u(309); } .service__texte { margin-left: u(4); } }
   &:nth-child(4) { --ecart: #{u(17)}; margin-left: u(19); padding-left: u(39); padding-right: u(16); }
-
-  &--fonce {
-    background-color: $vert;
-    color: $blanc;
-    .service__numero { border-color: $bordures; }
-    .service__texte { color: $blanc; }
-  }
 }
 
 @include tablette {
@@ -129,8 +130,4 @@
     .btn { width: auto; padding-inline: 20px; }
   }
   .service:nth-child(n+3) .service__texte { line-height: 24px; }
-  .service--fonce {
-    .service__numero { border-color: $vert-secondaire; }
-    .service__texte { color: $vert-pale; }
-  }
 }

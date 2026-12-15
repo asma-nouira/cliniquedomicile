@@ -585,7 +585,7 @@ body .wpcf7-mail-sent-ok {
   padding: calc(52 * var(--u)) calc(31 * var(--u)) calc(57 * var(--u)) calc(38 * var(--u));
   border-radius: calc(25 * var(--u));
   background-color: #D9E7DC;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   /* Écarts propres à chaque carte dans la maquette */
   --ecart: calc(22 * var(--u));
 }
@@ -593,6 +593,21 @@ body .wpcf7-mail-sent-ok {
   .service:hover {
     transform: translateY(-8px);
     box-shadow: 0 24px 48px rgba(31, 58, 64, 0.14);
+    background-color: #004D38;
+    color: #FFFFFF;
+  }
+  .service:hover .service__numero {
+    border-color: #F0F2F1;
+  }
+  .service:hover .service__texte {
+    color: #FFFFFF;
+  }
+  .service:hover .btn {
+    background-color: #FFFFFF;
+    color: #1F3A40;
+  }
+  .service:hover .btn:hover {
+    background-color: #D9E7DC;
   }
 }
 .service__numero {
@@ -607,6 +622,7 @@ body .wpcf7-mail-sent-ok {
   min-height: calc(41 * var(--u));
   border: 1px solid #1F3A40;
   border-radius: 100px;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .service__titre {
   font-size: max(17px, 22 * var(--u));
@@ -620,6 +636,7 @@ body .wpcf7-mail-sent-ok {
   max-width: calc(325 * var(--u));
   margin: var(--ecart) 0 calc(24 * var(--u));
   color: #708089;
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .service .btn {
   width: calc(196 * var(--u));
@@ -649,16 +666,6 @@ body .wpcf7-mail-sent-ok {
   margin-left: calc(19 * var(--u));
   padding-left: calc(39 * var(--u));
   padding-right: calc(16 * var(--u));
-}
-.service--fonce {
-  background-color: #004D38;
-  color: #FFFFFF;
-}
-.service--fonce .service__numero {
-  border-color: #F0F2F1;
-}
-.service--fonce .service__texte {
-  color: #FFFFFF;
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
@@ -761,12 +768,6 @@ body .wpcf7-mail-sent-ok {
   }
   .service:nth-child(n+3) .service__texte {
     line-height: 24px;
-  }
-  .service--fonce .service__numero {
-    border-color: #6E9F88;
-  }
-  .service--fonce .service__texte {
-    color: #D9E7DC;
   }
 }
 .bande {
@@ -1583,7 +1584,7 @@ body .wpcf7-mail-sent-ok {
   .js [data-anim] {
     opacity: 0;
     translate: 0 28px;
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .js [data-anim=zoom] {
     translate: none;

@@ -12,7 +12,9 @@
       translate .9s $ease calc(var(--i, 0) * 90ms),
       scale .9s $ease calc(var(--i, 0) * 90ms),
       transform .5s $ease,
-      box-shadow .5s $ease;
+      box-shadow .5s $ease,
+      background-color .35s $ease,
+      color .35s $ease;
   }
   .js [data-anim='zoom'] { translate: none; scale: .86; }
   .js [data-anim].est-visible { opacity: 1; translate: 0 0; scale: 1; }
