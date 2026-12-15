@@ -37,7 +37,16 @@ color: #1ea524;
 }
 /***************/
 
-
-
-
-
+/* Page d'accueil : un fichier par section */
+@import './parts/tokens.scss';
+@import './home/commun.scss';
+@import './home/hero.scss';
+@import './home/clientele.scss';
+@import './home/services.scss';
+@import './home/bande.scss';
+@import './home/equipe.scss';
+@import './home/recrutement.scss';
+@import './home/fonctionnement.scss';
+@import './home/territoire.scss';
+@import './home/contact.scss';
+@import './home/animations.scss';
