@@ -15,6 +15,7 @@
     left: u(-2.5);
     margin-top: u(88);
   }
+  &__points { display: none; }
 }
 
 .service {
@@ -94,7 +95,8 @@
 
 @include mobile {
   .services {
-    padding: 60px 20px;
+    /* Les points (24 + 10 px) sont pris dans les 60 px de marge du bas de la maquette */
+    padding: 60px 20px 26px;
     &__titre { left: 0; font-size: 40px; line-height: 48px; text-align: left; }
     &__liste {
       left: 0;
@@ -104,7 +106,14 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
+      cursor: grab;
       &::-webkit-scrollbar { display: none; }
+      &.est-saisie { scroll-snap-type: none; cursor: grabbing; }
+    }
+    &__points {
+      display: flex;
+      margin-top: 24px;
+      button:not([aria-current='true']) { background-color: $vert-secondaire; }
     }
   }
   .service, .service:nth-child(n) {

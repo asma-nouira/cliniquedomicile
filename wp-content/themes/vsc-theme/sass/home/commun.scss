@@ -29,6 +29,29 @@
   }
 }
 
+/* Points de navigation des carrousels */
+.points {
+  display: flex;
+  justify-content: center;
+  gap: u(6.75);
+  button {
+    position: relative;
+    width: u(12);
+    height: u(12);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: $blanc;
+    cursor: pointer;
+    transition: background-color .35s $ease;
+    /* Zone cliquable plus grande que le point */
+    &::after { content: ''; position: absolute; inset: -14px -3px; }
+    &[aria-current='true'] { background-color: $vert; }
+    &[hidden] { display: none; }
+  }
+  @include mobile { gap: 8px; button { width: 10px; height: 10px; } }
+}
+
 /* Cadre photo : l'image peut s'agrandir au survol sans déborder */
 .photo {
   overflow: hidden;

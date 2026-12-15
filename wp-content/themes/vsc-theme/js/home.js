@@ -44,7 +44,7 @@
 
 	document.querySelectorAll( '[data-carrousel]' ).forEach( function( carrousel ) {
 		var piste = carrousel.querySelector( '.recrutement__piste' ),
-			points = carrousel.querySelectorAll( '.recrutement__points button:not(:disabled)' ),
+			points = carrousel.querySelectorAll( '.recrutement__points button' ),
 			diapos = piste.children,
 			index = 0,
 			depart = null;
@@ -55,13 +55,7 @@
 			Array.prototype.forEach.call( diapos, function( diapo, n ) {
 				diapo.inert = n !== index;
 			} );
-			points.forEach( function( point, n ) {
-				if ( n === index ) {
-					point.setAttribute( 'aria-current', 'true' );
-				} else {
-					point.removeAttribute( 'aria-current' );
-				}
-			} );
+			marquerPoint( points, index );
 		}
 
 		if ( diapos.length < 2 ) {
@@ -86,6 +80,161 @@
 			}
 		} );
 
+		glisserSouris( piste, {
+			fin: function( ecart ) {
+				if ( Math.abs( ecart ) > 40 ) {
+					aller( index + ( ecart < 0 ? 1 : -1 ) );
+				}
+			}
+		} );
+
 		aller( 0 );
 	} );
+
+	// Cartes de services : le doigt utilise le défilement natif, la souris passe par ici.
+	document.querySelectorAll( '.services__liste' ).forEach( function( liste ) {
+		var points = liste.parentNode.querySelectorAll( '.services__points button' ),
+			origine = 0,
+			minuterie;
+
+		function pasCarte() {
+			return liste.children[ 1 ].offsetLeft - liste.children[ 0 ].offsetLeft;
+		}
+
+		function finCourse() {
+			return liste.scrollWidth - liste.clientWidth;
+		}
+
+		// Une carte déjà visible en fin de course n'a pas besoin de son propre point.
+		function majPoints() {
+			var dernier = Math.ceil( ( finCourse() - 1 ) / pasCarte() ),
+				enFin = liste.scrollLeft >= finCourse() - 2;
+
+			points.forEach( function( point, n ) {
+				point.hidden = n > dernier;
+			} );
+			marquerPoint( points, enFin ? dernier : Math.round( liste.scrollLeft / pasCarte() ) );
+		}
+
+		function allerCarte( n ) {
+			clearTimeout( minuterie );
+			liste.classList.add( 'est-saisie' );
+			liste.scrollTo( { left: n * pasCarte(), behavior: calme ? 'auto' : 'smooth' } );
+			// L'aimantation CSS revient une fois la carte en place, sinon elle coupe le mouvement.
+			minuterie = setTimeout( function() {
+				liste.classList.remove( 'est-saisie' );
+			}, 600 );
+		}
+
+		points.forEach( function( point, n ) {
+			point.addEventListener( 'click', function() {
+				allerCarte( n );
+			} );
+		} );
+		liste.addEventListener( 'scroll', majPoints, { passive: true } );
+		window.addEventListener( 'resize', majPoints );
+		majPoints();
+
+		glisserSouris( liste, {
+			permis: function() {
+				return liste.scrollWidth > liste.clientWidth + 1;
+			},
+			debut: function() {
+				clearTimeout( minuterie );
+				origine = liste.scrollLeft;
+				liste.classList.add( 'est-saisie' );
+			},
+			bouge: function( ecart ) {
+				liste.scrollLeft = origine - ecart;
+			},
+			fin: function( ecart ) {
+				var pas = pasCarte(),
+					cible = Math.round( origine / pas );
+
+				if ( Math.abs( ecart ) > 40 ) {
+					cible = ecart < 0 ? Math.max( cible + 1, Math.round( liste.scrollLeft / pas ) ) : Math.min( cible - 1, Math.round( liste.scrollLeft / pas ) );
+				}
+				allerCarte( cible );
+			}
+		} );
+	} );
+
+	/**
+	 * Indique le point actif d'un carrousel.
+	 *
+	 * @param {NodeList} points Boutons de navigation.
+	 * @param {number}   actif  Position active.
+	 */
+	function marquerPoint( points, actif ) {
+		points.forEach( function( point, n ) {
+			if ( n === actif ) {
+				point.setAttribute( 'aria-current', 'true' );
+			} else {
+				point.removeAttribute( 'aria-current' );
+			}
+		} );
+	}
+
+	/**
+	 * Glisser à la souris, sans sélectionner le texte ni déclencher les liens.
+	 *
+	 * @param {Element} zone    Élément à faire glisser.
+	 * @param {Object}  actions permis(), debut(), bouge( ecart ), fin( ecart ).
+	 */
+	function glisserSouris( zone, actions ) {
+		var depart = null,
+			ecart = 0,
+			actif = false;
+
+		zone.addEventListener( 'dragstart', function( e ) {
+			e.preventDefault();
+		} );
+
+		zone.addEventListener( 'mousedown', function( e ) {
+			if ( 0 !== e.button || ( actions.permis && ! actions.permis() ) ) {
+				return;
+			}
+			e.preventDefault();
+			depart = e.clientX;
+			ecart = 0;
+			actif = false;
+		} );
+
+		window.addEventListener( 'mousemove', function( e ) {
+			if ( null === depart ) {
+				return;
+			}
+			ecart = e.clientX - depart;
+			if ( ! actif && Math.abs( ecart ) > 5 ) {
+				actif = true;
+				if ( actions.debut ) {
+					actions.debut();
+				}
+			}
+			if ( actif && actions.bouge ) {
+				actions.bouge( ecart );
+			}
+		} );
+
+		window.addEventListener( 'mouseup', function() {
+			if ( null === depart ) {
+				return;
+			}
+			depart = null;
+			if ( actif ) {
+				actions.fin( ecart );
+				// Le clic éventuel suit le relâchement : on remet à zéro juste après.
+				setTimeout( function() {
+					actif = false;
+				}, 0 );
+			}
+		} );
+
+		zone.addEventListener( 'click', function( e ) {
+			if ( actif ) {
+				e.preventDefault();
+				e.stopPropagation();
+			}
+		}, true );
+	}
 }() );

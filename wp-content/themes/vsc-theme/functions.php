@@ -175,6 +175,7 @@ require get_template_directory() . '/inc/custom-header.php';
  * Liens du site et helpers d'affichage.
  */
 require get_template_directory() . '/inc/site-links.php';
+require get_template_directory() . '/inc/seo-accueil.php';
 
 /**
  * Custom template tags for this theme.

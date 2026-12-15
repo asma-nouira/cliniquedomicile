@@ -41,4 +41,9 @@ $vsc_services = array(
 			</article>
 		<?php endforeach; ?>
 	</div>
+	<div class="points services__points">
+		<?php foreach ( $vsc_services as $vsc_i => $vsc_service ) : ?>
+			<button type="button" aria-label="<?php echo esc_attr( sprintf( 'Service %1$d : %2$s', $vsc_i + 1, $vsc_service['titre'] ) ); ?>"<?php echo 0 === $vsc_i ? ' aria-current="true"' : ''; ?>></button>
+		<?php endforeach; ?>
+	</div>
 </section>

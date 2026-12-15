@@ -154,6 +154,45 @@ body .wpcf7-mail-sent-ok {
   }
 }
 
+/* Points de navigation des carrousels */
+.points {
+  display: flex;
+  justify-content: center;
+  gap: calc(6.75 * var(--u));
+}
+.points button {
+  position: relative;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Zone cliquable plus grande que le point */
+}
+.points button::after {
+  content: "";
+  position: absolute;
+  inset: -14px -3px;
+}
+.points button[aria-current=true] {
+  background-color: #004D38;
+}
+.points button[hidden] {
+  display: none;
+}
+@media (max-width: 767px) {
+  .points {
+    gap: 8px;
+  }
+  .points button {
+    width: 10px;
+    height: 10px;
+  }
+}
+
 /* Cadre photo : l'image peut s'agrandir au survol sans déborder */
 .photo {
   overflow: hidden;
@@ -532,6 +571,9 @@ body .wpcf7-mail-sent-ok {
   left: calc(-2.5 * var(--u));
   margin-top: calc(88 * var(--u));
 }
+.services__points {
+  display: none;
+}
 
 .service {
   display: flex;
@@ -653,7 +695,8 @@ body .wpcf7-mail-sent-ok {
 }
 @media (max-width: 767px) {
   .services {
-    padding: 60px 20px;
+    /* Les points (24 + 10 px) sont pris dans les 60 px de marge du bas de la maquette */
+    padding: 60px 20px 26px;
   }
   .services__titre {
     left: 0;
@@ -669,9 +712,21 @@ body .wpcf7-mail-sent-ok {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    cursor: grab;
   }
   .services__liste::-webkit-scrollbar {
     display: none;
+  }
+  .services__liste.est-saisie {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+  .services__points {
+    display: flex;
+    margin-top: 24px;
+  }
+  .services__points button:not([aria-current=true]) {
+    background-color: #6E9F88;
   }
   .service, .service:nth-child(n) {
     width: 290px;
@@ -1021,6 +1076,7 @@ body .wpcf7-mail-sent-ok {
 }
 .recrutement__piste {
   display: flex;
+  cursor: grab;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .recrutement__diapo {
@@ -1028,7 +1084,9 @@ body .wpcf7-mail-sent-ok {
   font-weight: 500;
   font-size: max(14px, 30 * var(--u));
   line-height: calc(40 / 30);
+  display: grid;
   flex: 0 0 100%;
+  align-items: center;
 }
 .recrutement__diapo strong {
   font-family: "Montserrat Bold", "Montserrat", sans-serif;
@@ -1036,7 +1094,7 @@ body .wpcf7-mail-sent-ok {
   display: block;
 }
 .recrutement__diapo p {
-  width: min(calc(1010 * var(--u)), 100% - 48px);
+  width: min(calc(1500 * var(--u)), 100% - 48px);
   margin-inline: auto;
 }
 .recrutement .btn {
@@ -1045,35 +1103,7 @@ body .wpcf7-mail-sent-ok {
   padding-inline: 0;
 }
 .recrutement__points {
-  display: flex;
-  justify-content: center;
-  position: relative;
-  left: calc(-18.5 * var(--u));
-  gap: calc(6.75 * var(--u));
   margin-top: calc(48 * var(--u));
-}
-.recrutement__points button {
-  position: relative;
-  width: calc(12 * var(--u));
-  height: calc(12 * var(--u));
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background-color: #FFFFFF;
-  cursor: pointer;
-  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  /* Zone cliquable plus grande que le point */
-}
-.recrutement__points button::after {
-  content: "";
-  position: absolute;
-  inset: -14px -3px;
-}
-.recrutement__points button[aria-current=true] {
-  background-color: #004D38;
-}
-.recrutement__points button:disabled {
-  cursor: default;
 }
 @media (max-width: 767px) {
   .recrutement {
@@ -1098,13 +1128,7 @@ body .wpcf7-mail-sent-ok {
     padding-inline: 20px;
   }
   .recrutement__points {
-    left: 0;
-    gap: 8px;
     margin-top: 28px;
-  }
-  .recrutement__points button {
-    width: 10px;
-    height: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
