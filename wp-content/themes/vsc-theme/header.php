@@ -9,7 +9,6 @@
  * @package vsc-theme
  */
 
-$vsc_images = get_template_directory_uri() . '/images';
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -18,6 +17,7 @@ $vsc_images = get_template_directory_uri() . '/images';
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 
+	<?php if ( ! has_site_icon() ) : // Sinon, WordPress affiche l'icône choisie dans Personnaliser. ?>
 	<?php $vsc_favicon = get_template_directory_uri() . '/images/favicon'; ?>
 	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon.ico' ); ?>" sizes="48x48">
 	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon.svg' ); ?>" type="image/svg+xml">
@@ -25,6 +25,7 @@ $vsc_images = get_template_directory_uri() . '/images';
 	<link rel="icon" href="<?php echo esc_url( $vsc_favicon . '/favicon-16x16.png' ); ?>" type="image/png" sizes="16x16">
 	<link rel="apple-touch-icon" href="<?php echo esc_url( $vsc_favicon . '/apple-touch-icon.png' ); ?>" sizes="180x180">
 	<link rel="manifest" href="<?php echo esc_url( $vsc_favicon . '/site.webmanifest' ); ?>">
+	<?php endif; ?>
 	<meta name="theme-color" content="#004E38">
 	<script>document.documentElement.classList.add('js');</script>
 
@@ -39,8 +40,8 @@ $vsc_images = get_template_directory_uri() . '/images';
 		<div class="site-header__barre">
 			<a class="site-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<picture>
-					<source media="(max-width: 1199px)" srcset="<?php echo esc_url( $vsc_images . '/logo-blanc.svg' ); ?>">
-					<img src="<?php echo esc_url( $vsc_images . '/logo-couleur.svg' ); ?>" width="278" height="100" alt="<?php esc_attr_e( 'Clinique à domicile – accueil', 'vsc-theme' ); ?>">
+					<source media="(max-width: 1199px)" srcset="<?php echo esc_url( vsc_theme_logo( 'blanc' ) ); ?>">
+					<img src="<?php echo esc_url( vsc_theme_logo( 'couleur' ) ); ?>" width="278" height="100" alt="<?php esc_attr_e( 'Clinique à domicile – accueil', 'vsc-theme' ); ?>">
 				</picture>
 			</a>
 

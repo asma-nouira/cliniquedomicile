@@ -10,7 +10,8 @@
 			React = charger( './node_modules/react/index.js' ),
 			config = window.vscAccueil,
 			attente = [],
-			AIDE_IMAGE = 'Laissez vide pour garder l’image de la maquette. Le texte alternatif se modifie dans la médiathèque.',
+			AIDE_IMAGE = 'Cliquez sur l’image pour la remplacer. Le X remet l’image de départ. Le texte alternatif se modifie dans la médiathèque.',
+			AIDE_LOGO = 'Le texte alternatif se modifie dans la médiathèque.',
 			AIDE_LIEN = 'Laissez vide pour le lien automatique vers la page du site.';
 
 		if ( ! config || ! cake.getService ) {
@@ -31,7 +32,7 @@
 
 			if ( 'image' === champ.type ) {
 				resultat.options.multiple = false;
-				resultat.options.description = AIDE_IMAGE;
+				resultat.options.description = champ.maquette ? AIDE_IMAGE : AIDE_LOGO;
 			}
 			if ( 'lien' === champ.type ) {
 				resultat.options.description = AIDE_LIEN;
@@ -64,6 +65,9 @@
 		}
 
 		function valeurInitiale( champ, defaut ) {
+			if ( 'image' === champ.type && champ.maquette && ! defaut ) {
+				return config.images + champ.maquette + '.webp';
+			}
 			if ( 'lien' === champ.type ) {
 				// « cle » : page visée par le lien automatique.
 				return { url: '', title: '', targetBlank: false, relNofollow: false, cle: defaut };
@@ -92,6 +96,13 @@
 		}
 
 		/**
+		 * Image de la maquette : envoyée vide, pour que le gabarit affiche ses versions légères.
+		 */
+		function imageMaquette( champ, url ) {
+			return !! champ.maquette && url.slice( - ( '/images/accueil/' + champ.maquette + '.webp' ).length ) === '/images/accueil/' + champ.maquette + '.webp';
+		}
+
+		/**
 		 * Valeurs envoyées au gabarit PHP.
 		 */
 		function donnees( champs, valeurs ) {
@@ -100,7 +111,8 @@
 			Object.keys( champs ).forEach( function( cle ) {
 				var champ = champs[ cle ],
 					valeur = valeurs[ cle ],
-					image;
+					image,
+					url;
 
 				if ( undefined === valeur || null === valeur ) {
 					return;
@@ -118,7 +130,8 @@
 					};
 				} else if ( 'image' === champ.type ) {
 					image = valeur.urls ? valeur.urls[ 0 ] : Array.isArray( valeur ) ? valeur[ 0 ] : valeur;
-					resultat[ cle ] = ! image ? '' : image.id ? String( image.id ) : relatif( String( image.full || ( 'string' === typeof image ? image : '' ) ) );
+					url = image ? String( image.full || ( 'string' === typeof image ? image : '' ) ) : '';
+					resultat[ cle ] = image && image.id ? String( image.id ) : imageMaquette( champ, url ) ? '' : relatif( url );
 				} else {
 					resultat[ cle ] = valeur;
 				}

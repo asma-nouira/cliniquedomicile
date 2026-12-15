@@ -8,7 +8,7 @@
 ?>
 <div id="menu-mobile" class="menu-mobile" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Menu', 'vsc-theme' ); ?>" inert>
 	<div class="menu-mobile__entete">
-		<img src="<?php echo esc_url( get_template_directory_uri() . '/images/logo-blanc.svg' ); ?>" width="123" height="44" alt="<?php esc_attr_e( 'Clinique à domicile', 'vsc-theme' ); ?>">
+		<img src="<?php echo esc_url( vsc_theme_logo( 'blanc' ) ); ?>" width="123" height="44" alt="<?php esc_attr_e( 'Clinique à domicile', 'vsc-theme' ); ?>">
 		<button class="menu-mobile__fermer" type="button">
 			<span class="menu-mobile__x" aria-hidden="true"></span>
 			<?php esc_html_e( 'Fermer', 'vsc-theme' ); ?>

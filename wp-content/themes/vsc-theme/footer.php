@@ -31,7 +31,7 @@ $vsc_colonnes = array(
 		<div class="site-footer__contenu">
 			<div class="site-footer__colonnes">
 				<div class="site-footer__marque">
-					<img src="<?php echo esc_url( get_template_directory_uri() . '/images/logo-blanc.svg' ); ?>" width="248" height="89" alt="<?php esc_attr_e( 'Clinique à domicile', 'vsc-theme' ); ?>" loading="lazy">
+					<img src="<?php echo esc_url( vsc_theme_logo( 'blanc' ) ); ?>" width="248" height="89" alt="<?php esc_attr_e( 'Clinique à domicile', 'vsc-theme' ); ?>" loading="lazy">
 					<p><?php esc_html_e( 'Soins à domicile – grande région de Montréal', 'vsc-theme' ); ?></p>
 				</div>
 

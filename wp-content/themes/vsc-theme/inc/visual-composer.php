@@ -83,6 +83,7 @@ add_action( 'vcv:api', function ( $api ) {
 	$filtres->listen( 'vcv:frontend:head:extraOutput', function ( $sortie ) {
 		$donnees = array(
 			'accueil'  => home_url( '/' ),
+			'images'   => vsc_accueil_dossier_images(),
 			'sections' => array(),
 		);
 		foreach ( vsc_accueil_champs() as $section => $champs ) {
@@ -97,11 +98,12 @@ add_action( 'vcv:api', function ( $api ) {
 } );
 
 /**
- * Première ouverture de l'accueil dans l'éditeur : les dix sections sont déjà en place.
+ * Ouverture d'une page dans l'éditeur : les champs image montrent l'image affichée sur le site.
+ * Première ouverture de l'accueil : les dix sections sont déjà en place.
  * Rien n'est écrit dans la base de données avant l'enregistrement de la page.
  */
 add_filter( 'get_post_metadata', function ( $valeur, $post_id, $cle, $unique ) {
-	if ( 'vcv-pageContent' !== $cle || ! function_exists( 'vchelper' ) || (int) get_option( 'page_on_front' ) !== (int) $post_id ) {
+	if ( 'vcv-pageContent' !== $cle || ! function_exists( 'vchelper' ) ) {
 		return $valeur;
 	}
 	// La requête de l'éditeur est compressée : seul son helper sait la lire.
@@ -112,8 +114,21 @@ add_filter( 'get_post_metadata', function ( $valeur, $post_id, $cle, $unique ) {
 	// Lecture par le cache : get_post_meta() rappellerait ce filtre en boucle.
 	$metas   = update_meta_cache( 'post', array( $post_id ) );
 	$meta    = isset( $metas[ $post_id ][ $cle ][0] ) ? json_decode( rawurldecode( $metas[ $post_id ][ $cle ][0] ), true ) : array();
+
+	if ( ! empty( $meta['elements'] ) ) {
+		foreach ( vsc_accueil_champs() as $section => $champs ) {
+			foreach ( $meta['elements'] as $id => $element ) {
+				if ( isset( $element['tag'] ) && vsc_accueil_tag( $section ) === $element['tag'] ) {
+					$meta['elements'][ $id ] = vsc_accueil_images_visibles( $champs, $element );
+				}
+			}
+		}
+
+		return array( rawurlencode( wp_json_encode( $meta ) ) );
+	}
+
 	$contenu = wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id, 'raw' ) );
-	if ( ! empty( $meta['elements'] ) || '' !== trim( $contenu ) ) {
+	if ( (int) get_option( 'page_on_front' ) !== (int) $post_id || '' !== trim( $contenu ) ) {
 		return $valeur;
 	}
 

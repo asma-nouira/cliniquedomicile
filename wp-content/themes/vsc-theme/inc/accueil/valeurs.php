@@ -153,3 +153,49 @@ function vsc_accueil_image_choisie( $image, $taille, $sizes, $attributs = array(
 
 	return $url ? sprintf( '<img src="%s" alt="%s" decoding="async">', $url, isset( $attributs['alt'] ) ? esc_attr( $attributs['alt'] ) : '' ) : '';
 }
+
+/**
+ * Attribut srcset de l'image choisie, pour une balise <source>.
+ *
+ * @param string $image ID ou adresse.
+ * @return string Vide si aucune image valide n'est choisie.
+ */
+function vsc_accueil_srcset( $image ) {
+	if ( ctype_digit( $image ) ) {
+		$srcset = wp_get_attachment_image_srcset( (int) $image, 'full' );
+
+		return $srcset ? $srcset : (string) wp_get_attachment_image_url( (int) $image, 'full' );
+	}
+
+	return esc_url( str_replace( '{accueil}', home_url( '/' ), $image ) );
+}
+
+/**
+ * Montre l'image de la maquette dans les champs image laissés vides.
+ *
+ * @param array $champs  Définition des champs d'une section.
+ * @param array $element Valeurs enregistrées par Visual Composer.
+ * @return array
+ */
+function vsc_accueil_images_visibles( $champs, $element ) {
+	foreach ( $champs as $cle => $champ ) {
+		if ( empty( $champ['maquette'] ) ) {
+			continue;
+		}
+		$valeur = isset( $element[ $cle ] ) ? $element[ $cle ] : '';
+		if ( ! $valeur || ( is_array( $valeur ) && isset( $valeur['urls'] ) && ! $valeur['urls'] ) ) {
+			$element[ $cle ] = vsc_accueil_dossier_images() . $champ['maquette'] . '.webp';
+		}
+	}
+
+	return $element;
+}
+
+/**
+ * Adresse du dossier des images de la maquette.
+ *
+ * @return string
+ */
+function vsc_accueil_dossier_images() {
+	return get_template_directory_uri() . '/images/accueil/';
+}

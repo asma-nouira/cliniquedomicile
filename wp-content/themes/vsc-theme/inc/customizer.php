@@ -15,6 +15,16 @@ function vsc_theme_customize_register( $wp_customize ) {
 	$wp_customize->get_setting( 'blogdescription' )->transport  = 'postMessage';
 	$wp_customize->get_setting( 'header_textcolor' )->transport = 'postMessage';
 
+	// Le logo en couleur est le champ « Logo » de WordPress.
+	$wp_customize->add_setting( 'vsc_logo_blanc', array( 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'vsc_logo_blanc', array(
+		'label'       => __( 'Logo blanc', 'vsc-theme' ),
+		'description' => __( 'En-tête mobile, menu mobile et pied de page. Sans image : logo du thème.', 'vsc-theme' ),
+		'section'     => 'title_tagline',
+		'mime_type'   => 'image',
+		'priority'    => 9,
+	) ) );
+
 	if ( isset( $wp_customize->selective_refresh ) ) {
 		$wp_customize->selective_refresh->add_partial( 'blogname', array(
 			'selector'        => '.site-title a',

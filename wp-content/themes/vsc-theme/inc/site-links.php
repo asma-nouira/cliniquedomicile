@@ -93,3 +93,16 @@ function vsc_theme_image( $nom, $largeur, $hauteur, $alt ) {
 		esc_attr( $alt )
 	);
 }
+
+/**
+ * Adresse d'un logo : celui choisi dans Apparence > Personnaliser, sinon celui du thème.
+ *
+ * @param string $version « couleur » ou « blanc ».
+ * @return string
+ */
+function vsc_theme_logo( $version ) {
+	$id  = (int) get_theme_mod( 'couleur' === $version ? 'custom_logo' : 'vsc_logo_blanc' );
+	$url = $id ? wp_get_attachment_image_url( $id, 'full' ) : '';
+
+	return $url ? $url : get_template_directory_uri() . '/images/logo-' . $version . '.svg';
+}

@@ -13,16 +13,21 @@ $vsc_base = get_template_directory_uri() . '/images/accueil/';
 <section class="hero">
 	<div class="hero__image">
 		<?php
-		$vsc_photo = vsc_accueil_image_choisie( $vsc['image'], 'full', '100vw', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) );
-		if ( $vsc_photo ) :
-			echo $vsc_photo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		else :
-			?>
+		$vsc_photo  = vsc_accueil_image_choisie( $vsc['image'], 'full', '100vw', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) );
+		$vsc_mobile = vsc_accueil_srcset( $vsc['image_mobile'] );
+		?>
 		<picture>
+			<?php if ( $vsc_mobile ) : ?>
+			<source media="(max-width: 767px)" sizes="100vw" srcset="<?php echo esc_attr( $vsc_mobile ); ?>">
+			<?php else : ?>
 			<source media="(max-width: 767px)" type="image/webp" sizes="100vw" srcset="<?php echo esc_url( $vsc_base . 'hero-mobile-390.webp' ); ?> 390w, <?php echo esc_url( $vsc_base . 'hero-mobile-780.webp' ); ?> 780w, <?php echo esc_url( $vsc_base . 'hero-mobile-1170.webp' ); ?> 1170w">
+			<?php endif; ?>
+			<?php if ( $vsc_photo ) : ?>
+				<?php echo $vsc_photo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php else : ?>
 			<img src="<?php echo esc_url( $vsc_base . 'hero-1920.webp' ); ?>" srcset="<?php echo esc_url( $vsc_base . 'hero-1280.webp' ); ?> 1280w, <?php echo esc_url( $vsc_base . 'hero-1920.webp' ); ?> 1920w, <?php echo esc_url( $vsc_base . 'hero-2880.webp' ); ?> 2880w" sizes="100vw" width="1920" height="960" alt="<?php esc_attr_e( 'Une professionnelle de la santé souriante, stéthoscope au cou, discute avec une dame.', 'vsc-theme' ); ?>" fetchpriority="high">
+			<?php endif; ?>
 		</picture>
-		<?php endif; ?>
 	</div>
 
 	<div class="hero__contenu">

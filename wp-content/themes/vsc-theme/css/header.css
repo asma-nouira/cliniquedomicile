@@ -328,6 +328,11 @@ body {
     display: inline-flex;
   }
 }
+/* Un logo remplacé garde ses proportions dans le même espace */
+.site-header__logo img:not([src$=".svg"]), .menu-mobile__entete img:not([src$=".svg"]), .site-footer__marque img:not([src$=".svg"]) {
+  object-fit: contain;
+}
+
 /* Boutons « Menu » et « Fermer » */
 .menu-toggle,
 .menu-mobile__fermer {
