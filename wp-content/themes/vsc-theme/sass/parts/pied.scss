@@ -1,0 +1,67 @@
+.site-footer {
+  @include regular;
+  background-color: #000;
+  color: $blanc;
+
+  &__contenu {
+    @include largeur(1280);
+    padding-block: u(96) u(48);
+  }
+  &__colonnes {
+    display: grid;
+    grid-template-columns: u(248) repeat(3, 1fr);
+    gap: u(80);
+  }
+  &__marque {
+    img { width: u(248); height: auto; aspect-ratio: 248 / 89; margin-bottom: u(5); }
+    p { @include texte(16, 24); color: $vert-pale; }
+  }
+  &__titre {
+    @include semibold;
+    @include texte(16, 24);
+    margin-bottom: u(5);
+    color: $vert-pale;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  &__colonne li {
+    @include texte(16, 24);
+    + li { margin-top: u(5); }
+  }
+  a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .4s $ease;
+  }
+  @include survol { a:hover { background-size: 100% 1px; } }
+  &__bas {
+    @include texte(14, 21, 12);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: u(56);
+    color: $vert-pale;
+  }
+
+  @include desktop-etroit {
+    &__bas { justify-content: flex-start; > :first-child { flex-basis: 100%; } }
+  }
+  @include tablette {
+    &__bas { justify-content: flex-start; > :first-child { flex-basis: 100%; } }
+    &__colonnes { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  }
+  @include mobile {
+    background-color: $texte;
+    text-align: center;
+    &__contenu { width: auto; margin: 0; padding: 48px 20px 40px; }
+    &__colonnes { display: flex; flex-direction: column; gap: 32px; }
+    &__marque {
+      img { width: 248px; margin: 0 auto 16px; }
+      p { font-size: 16px; line-height: 24px; }
+    }
+    &__titre, &__colonne li { font-size: 16px; line-height: 24px; }
+    &__titre { margin-bottom: 5px; }
+    &__colonne li + li { margin-top: 5px; }
+    &__bas { display: block; margin-top: 24px; font-size: 14px; line-height: 21px; }
+  }
+}

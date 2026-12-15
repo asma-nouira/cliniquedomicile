@@ -1,0 +1,50 @@
+.btn {
+  @include semibold;
+  @include texte(18, 24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: u(48);
+  padding: u(12) u(32);
+  border: 0;
+  border-radius: 999px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .35s $ease, color .35s $ease, box-shadow .35s $ease, transform .35s $ease;
+
+  @include survol {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 58, 64, .18);
+    }
+  }
+  &:active { transform: translateY(0) scale(.98); transition-duration: .1s; }
+
+  &--vert {
+    background-color: $vert;
+    color: $blanc;
+    @include survol { &:hover { background-color: $vert-fonce; } }
+  }
+  &--blanc {
+    background-color: $blanc;
+    color: $texte;
+    @include survol { &:hover { background-color: $vert-pale; } }
+  }
+  &--or {
+    background-color: $or;
+    color: $blanc;
+    @include survol { &:hover { background-color: $or-fonce; } }
+  }
+  /* Pastilles de 41 px : en-tête et cartes de service */
+  &--bas {
+    min-height: u(41);
+    padding-block: u(8.5);
+  }
+
+  @include mobile {
+    font-size: 16px;
+    line-height: 24px;
+    min-height: 48px;
+    padding: 12px 20px;
+  }
+}

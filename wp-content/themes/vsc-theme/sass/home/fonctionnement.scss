@@ -1,0 +1,81 @@
+.fonctionnement {
+  padding: u(140) 0 u(118);
+  background-color: $vert;
+
+  &__contenu {
+    @include largeur(1280);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: u(80);
+    position: relative;
+    left: u(1);
+  }
+  &__titre { @include medium; @include texte(45, 56); color: $blanc; }
+  .btn { width: u(253); padding-inline: 0; }
+  &__etapes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: u(24);
+  }
+  @include tablette {
+    &__contenu { column-gap: 24px; }
+    &__titre { font-size: clamp(30px, 4vw, 40px); }
+    .btn { width: auto; padding-inline: 28px; }
+    &__etapes { grid-template-columns: 1fr 1fr; }
+  }
+  @include mobile {
+    padding: 40px 20px 59px;
+    &__contenu { display: flex; flex-direction: column; align-items: stretch; gap: 32px; left: 0; width: auto; }
+    &__titre { min-height: 60px; font-size: 24px; line-height: 30px; }
+    &__etapes { grid-template-columns: 1fr; gap: 16px; }
+    .btn { order: 1; align-self: flex-start; width: auto; padding-inline: 20px; }
+  }
+}
+
+.etape {
+  min-height: u(363);
+  padding: u(32);
+  border-radius: u(20);
+  background-color: $beige;
+  transition: transform .5s $ease, box-shadow .5s $ease;
+
+  @include survol {
+    &:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0, 0, 0, .22); }
+    &:hover .etape__cercle { transform: scale(1.08); }
+  }
+  &__tete {
+    @include medium;
+    @include texte(13, 20, 12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: $texte-secondaire;
+  }
+  &__cercle {
+    @include bold;
+    @include texte(18, 24);
+    display: grid;
+    place-items: center;
+    width: u(48);
+    height: u(48);
+    border-radius: 50%;
+    background-color: $or;
+    color: $texte;
+    transition: transform .5s $ease;
+  }
+  &__titre { @include texte(22, 30, 17); margin-top: u(32); }
+  &__texte { @include texte(16, 24); margin-top: u(14); }
+
+  @include tablette { min-height: 0; }
+  @include mobile {
+    min-height: 0;
+    padding: 20px;
+    border-radius: 20px;
+    &__tete { font-size: 13px; line-height: 20px; }
+    &__cercle { width: 48px; height: 48px; font-size: 16px; line-height: 24px; }
+    &__titre { margin-top: 32px; font-size: 20px; line-height: 28px; }
+    &__texte { margin-top: 14px; font-size: 16px; line-height: 22px; }
+  }
+}

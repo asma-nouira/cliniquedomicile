@@ -1,0 +1,41 @@
+.bande {
+  overflow: hidden;
+  background-color: $fond;
+
+  &__piste {
+    display: flex;
+    width: max-content;
+    animation: bande 60s linear infinite;
+  }
+  @include survol { &:hover .bande__piste { animation-play-state: paused; } }
+  ul { display: flex; flex: none; }
+  li {
+    @include medium;
+    @include texte(36, 44);
+    display: flex;
+    align-items: center;
+    gap: u(40);
+    padding: u(36) u(40) u(36) 0;
+    white-space: nowrap;
+    &::before {
+      content: '';
+      flex: none;
+      width: u(14);
+      height: u(14);
+      border-radius: 50%;
+      background-color: $or;
+    }
+  }
+  @include mobile {
+    &__piste { margin-left: 20px; }
+    li {
+      gap: 24px;
+      padding: 24px 24px 24px 0;
+      font-size: 28px;
+      line-height: 36px;
+      &::before { width: 14px; height: 14px; }
+    }
+  }
+  @include sans-mouvement { &__piste { animation: none; } }
+}
+@keyframes bande { to { transform: translateX(-50%); } }

@@ -1,0 +1,27 @@
+/* Échelle de la page : 1 unité = 1 px à 1920 px de large */
+:root {
+  --u: clamp(.72px, calc(100vw / 1920), 1px);
+}
+
+body {
+  margin: 0;
+}
+
+.site-header,
+.site-footer,
+.menu-mobile,
+.accueil {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  &, *, *::before, *::after { box-sizing: border-box; }
+  /* :where() garde une spécificité faible : les composants restent prioritaires */
+  :where(ul) { list-style: none; margin: 0; padding: 0; }
+  :where(img) { display: block; max-width: 100%; }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid $or;
+    outline-offset: 3px;
+  }
+}

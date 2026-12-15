@@ -1,0 +1,145 @@
+.equipe {
+  padding: u(64) 0 u(119);
+  background-color: $bordures;
+
+  /* Le bloc de texte est décalé de 48,5 px vers la gauche dans la maquette */
+  &__intro {
+    position: relative;
+    left: u(-48.5);
+    text-align: center;
+  }
+  &__etiquette {
+    @include semibold;
+    @include texte(16, 20);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: u(219);
+    padding-inline: 16px;
+    min-height: u(41);
+    border: 1px solid $texte;
+    border-radius: 100px;
+    vertical-align: top;
+  }
+  &__titre { @include texte(64, 75); @include largeur(979); margin-top: u(28); }
+  &__texte {
+    @include texte(18, 24);
+    @include largeur(820);
+    margin-top: u(28);
+    color: $texte-secondaire;
+  }
+  &__badges {
+    @include largeur(1060);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: u(13);
+    margin-top: u(33);
+    li {
+      @include medium;
+      @include texte(16, 20, 13);
+      display: flex;
+      align-items: center;
+      gap: u(10);
+      width: u(320);
+      min-height: u(41);
+      padding: 0 u(10) 0 u(22);
+      border: 1px solid $texte;
+      border-radius: 100px;
+      white-space: nowrap;
+      transition: background-color .35s $ease;
+      &::before {
+        content: '';
+        flex: none;
+        width: u(8);
+        height: u(8);
+        border-radius: 50%;
+        background-color: $or;
+      }
+      &:nth-child(even) { width: u(394); }
+      &:nth-child(4) { padding-left: u(31); }
+      @include survol { &:hover { background-color: $vert-pale; } }
+    }
+  }
+  &__collage {
+    position: relative;
+    left: u(-.75);
+    width: u(1278.5);
+    height: u(766);
+    margin: u(59) auto 0;
+  }
+}
+
+.bulle {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--d) * var(--u));
+  height: calc(var(--d) * var(--u));
+  border-radius: 50%;
+
+  &--principale { --x: 340; --y: 44; --d: 600; }
+  &--1 { --x: 0; --y: 38; --d: 265; }
+  &--2 { --x: 182; --y: 546; --d: 220; }
+  &--3 { --x: 940; --y: 0; --d: 200; }
+  &--4 { --x: 1013.5; --y: 317; --d: 265; }
+}
+
+@include desktop-etroit {
+  .equipe__badges li, .equipe__badges li:nth-child(n) { width: auto; padding-inline: 16px; }
+}
+
+@include tablette {
+  .equipe {
+    &__intro { left: 0; }
+    &__badges li, &__badges li:nth-child(n) { width: auto; min-height: 36px; padding-inline: 18px; gap: 9px; }
+    &__collage { --u: calc(100vw / 1400); left: 0; }
+  }
+}
+
+@include mobile {
+  .equipe {
+    padding: 34px 20px 49px;
+    &__intro { left: 0; }
+    &__etiquette {
+      min-width: 0;
+      min-height: 45px;
+      padding: 8px 18px;
+      border: 0;
+      background-color: $vert-pale;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    &__titre { width: auto; margin: 33px 0 0; font-size: 36px; line-height: 44px; }
+    &__texte { width: auto; margin: 33px 0 0; font-size: 16px; line-height: 22px; }
+    &__badges {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: auto;
+      margin: 33px 0 0;
+      li, li:nth-child(n) {
+        gap: 10px;
+        width: auto;
+        min-height: 42px;
+        padding: 0 17px 0 15px;
+        font-size: 14px;
+        line-height: 20px;
+        &::before { width: 8px; height: 8px; }
+      }
+    }
+    &__collage { --u: min(1px, calc((100vw - 40px) / 350)); left: 0; width: u(350); height: u(420); margin-top: 33px; }
+  }
+  .bulle {
+    &--principale { --x: 40; --y: 70; --d: 270; }
+    &--1 { --x: 8; --y: -10; --d: 100; }
+    &--2 { --x: 8; --y: 339; --d: 90; }
+    &--3 { --x: 262; --y: 10; --d: 88; }
+    &--4 { --x: 233; --y: 320; --d: 100; }
+  }
+}
+
+/* Très petits téléphones : les badges restent sur une ligne */
+@media (max-width: 359px) {
+  .equipe__badges li, .equipe__badges li:nth-child(n) { padding-inline: 10px; font-size: 12px; }
+}

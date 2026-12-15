@@ -65,10 +65,23 @@ gulp.task('header', function () {
     return stream;
 });
 
+gulp.task('home', function () {
+
+    var stream = gulp.src('./sass/home.scss')
+        .pipe(sourcemaps.init()) // add this
+        .pipe(sass())
+        .pipe(sourcemaps.write('../css/')) // add this
+        .pipe(gulp.dest('../vsc-theme/css/'));
+
+
+    return stream;
+});
+
 //Watch task
 gulp.task('watch',function() {
     //gulp.watch('./sass/**/*.scss',['styles','mobile','header']);
     gulp.watch('./sass/**/*.scss',gulp.series('styles'));
     gulp.watch('./sass/**/*.scss',gulp.series('mobile'));
     gulp.watch('./sass/**/*.scss',gulp.series('header'));
+    gulp.watch('./sass/**/*.scss',gulp.series('home'));
 });

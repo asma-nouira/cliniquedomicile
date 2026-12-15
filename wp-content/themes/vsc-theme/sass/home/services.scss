@@ -1,0 +1,127 @@
+.services {
+  padding: u(117) 0 u(147);
+  background-color: $bordures;
+
+  &__titre {
+    @include texte(72, 80);
+    position: relative;
+    left: u(7);
+    text-align: center;
+  }
+  &__liste {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    left: u(-2.5);
+    margin-top: u(88);
+  }
+}
+
+.service {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  width: u(394);
+  min-height: u(530);
+  padding: u(52) u(31) u(57) u(38);
+  border-radius: u(25);
+  background-color: $vert-pale;
+  transition: transform .5s $ease, box-shadow .5s $ease;
+
+  @include survol {
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(31, 58, 64, .14);
+    }
+  }
+
+  &__numero {
+    @include semibold;
+    @include texte(16, 20, 13);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: u(131);
+    min-height: u(41);
+    border: 1px solid $texte;
+    border-radius: 100px;
+  }
+  &__titre { @include texte(22, 30, 17); margin-top: u(23); max-width: u(338); }
+  &__texte {
+    @include texte(18, 24);
+    max-width: u(325);
+    margin: var(--ecart) 0 u(24);
+    color: $texte-secondaire;
+  }
+  .btn { width: u(196); margin-top: auto; padding-inline: 0; }
+
+  /* Écarts propres à chaque carte dans la maquette */
+  --ecart: #{u(22)};
+  &:nth-child(2) { --ecart: #{u(10)}; margin-left: u(22); .service__titre { max-width: u(318); } }
+  &:nth-child(3) { --ecart: #{u(11)}; margin-left: u(20); padding-right: u(27); .service__titre { max-width: u(309); } .service__texte { margin-left: u(4); } }
+  &:nth-child(4) { --ecart: #{u(17)}; margin-left: u(19); padding-left: u(39); padding-right: u(16); }
+
+  &--fonce {
+    background-color: $vert;
+    color: $blanc;
+    .service__numero { border-color: $bordures; }
+    .service__texte { color: $blanc; }
+  }
+}
+
+@include tablette {
+  .services__liste {
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: min(800px, 100% - 48px);
+    margin: 48px auto 0;
+  }
+  .services__titre { left: 0; }
+  .service, .service:nth-child(n) {
+    width: auto;
+    min-height: 360px;
+    margin: 0;
+    padding: 32px 28px;
+    .service__titre, .service__texte { max-width: none; margin-left: 0; }
+    .btn { width: auto; padding-inline: 28px; }
+    .service__numero { min-width: 106px; min-height: 34px; }
+    --ecart: 14px;
+  }
+}
+
+@include mobile {
+  .services {
+    padding: 60px 20px;
+    &__titre { left: 0; font-size: 40px; line-height: 48px; text-align: left; }
+    &__liste {
+      left: 0;
+      justify-content: flex-start;
+      gap: 20px;
+      margin-top: 32px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+  }
+  .service, .service:nth-child(n) {
+    width: 290px;
+    min-height: 486px;
+    margin: 0;
+    padding: 20px;
+    border-radius: 20px;
+    scroll-snap-align: start;
+    .service__numero { min-width: 0; min-height: 38px; padding-inline: 18px; font-size: 16px; line-height: 20px; }
+    .service__titre { max-width: none; margin-top: 20px; font-size: 20px; line-height: 28px; }
+    .service__texte { max-width: none; margin: 20px 0; font-size: 16px; line-height: 22px; }
+    .btn { width: auto; padding-inline: 20px; }
+  }
+  .service:nth-child(n+3) .service__texte { line-height: 24px; }
+  .service--fonce {
+    .service__numero { border-color: $vert-secondaire; }
+    .service__texte { color: $vert-pale; }
+  }
+}

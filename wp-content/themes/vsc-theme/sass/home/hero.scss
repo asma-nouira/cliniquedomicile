@@ -1,0 +1,87 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: u(960);
+  overflow: hidden;
+  background-color: $texte;
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(31, 59, 64, .1) 15%, #1F3B40 100%);
+      mix-blend-mode: multiply;
+    }
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__contenu {
+    position: relative;
+    @include largeur(1360);
+    padding-block: u(502) u(64);
+  }
+  &__titre {
+    @include texte(60, 64);
+    width: min(#{u(631)}, 100%);
+    color: $blanc;
+  }
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(#{u(710)}, 100%);
+    margin-top: u(28);
+    .btn { width: u(301); padding-inline: 0; }
+  }
+  &__fleche {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: u(64);
+    height: u(64);
+    border: 1.5px solid $blanc;
+    border-radius: 50%;
+    color: $blanc;
+    transition: background-color .35s $ease, color .35s $ease;
+    svg { width: 50%; height: 50%; }
+    @include survol { &:hover { background-color: $blanc; color: $texte; } }
+  }
+
+  @include tablette {
+    min-height: 620px;
+    &__contenu { padding-block: 300px 56px; }
+    &__actions .btn { width: auto; padding-inline: 28px; }
+    &__fleche { width: 56px; height: 56px; }
+  }
+  @include mobile {
+    min-height: 0;
+    &__contenu { width: auto; margin: 0; padding: 30px 20px 38px; }
+    &__titre { width: auto; font-size: 28px; line-height: 32px; }
+    &__actions {
+      width: auto;
+      margin-top: 16px;
+      .btn { width: auto; padding-inline: 20px; }
+    }
+    &__fleche { width: 64px; height: 64px; }
+    &__image { order: 1; position: relative; inset: auto; aspect-ratio: 390 / 572; }
+  }
+}
+
+.citation {
+  padding: u(53) 0 u(51);
+  p {
+    @include semibold;
+    @include texte(30, 39.6);
+    @include largeur(861);
+    min-height: u(120);
+    color: $vert-citation;
+    text-align: center;
+  }
+  @include mobile {
+    padding: 48px 0 33px;
+    p { width: min(330px, 100% - 40px); min-height: 130px; font-size: 20px; line-height: 1.32; }
+  }
+}

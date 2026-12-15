@@ -1,0 +1,79 @@
+.recrutement {
+  padding: u(98) 0 u(37);
+  background-color: $beige;
+  text-align: center;
+
+  &__fenetre { overflow: hidden; }
+  &__piste { display: flex; transition: transform .6s $ease; }
+  &__diapo {
+    @include medium;
+    @include texte(30, 40);
+    flex: 0 0 100%;
+    strong { @include bold; display: block; }
+    p { @include largeur(1010); }
+  }
+  .btn { width: u(287); margin-top: u(27); padding-inline: 0; }
+  &__points {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    left: u(-18.5);
+    gap: u(6.75);
+    margin-top: u(48);
+    button {
+      position: relative;
+      width: u(12);
+      height: u(12);
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background-color: $blanc;
+      cursor: pointer;
+      transition: background-color .35s $ease;
+      /* Zone cliquable plus grande que le point */
+      &::after { content: ''; position: absolute; inset: -14px -3px; }
+      &[aria-current='true'] { background-color: $vert; }
+      &:disabled { cursor: default; }
+    }
+  }
+  @include mobile {
+    padding: 48px 0;
+    &__diapo {
+      @include regular;
+      font-size: 20px;
+      line-height: 28px;
+      strong { @include semibold; }
+      p { width: min(330px, 100% - 40px); }
+    }
+    .btn { width: auto; margin-top: 24px; padding-inline: 20px; }
+    &__points { left: 0; gap: 8px; margin-top: 28px; button { width: 10px; height: 10px; } }
+  }
+  @include sans-mouvement { &__piste { transition: none; } }
+}
+
+.partenaires {
+  padding: u(61) 0;
+  text-align: center;
+  &__titre { @include texte(18); min-height: u(22); color: #808080; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: u(48);
+    margin-top: u(34);
+  }
+  li {
+    display: grid;
+    place-items: center;
+    width: u(160);
+    height: u(56);
+    border-radius: u(8);
+    background-color: #E6E6E6;
+  }
+  @include mobile {
+    padding: 40px 0;
+    &__titre { min-height: 20px; font-size: 16px; }
+    ul { gap: 16px; width: min(332px, 100% - 24px); margin: 24px auto 0; }
+    li { width: calc((100% - 32px) / 3); height: 40px; border-radius: 8px; }
+  }
+}

@@ -120,7 +120,14 @@ add_action( 'widgets_init', 'vsc_theme_widgets_init' );
  * Enqueue scripts and styles.
  */
 function vsc_theme_scripts() {
+	// Les polices sont chargées dans le <head> pour éviter un changement de police visible au chargement.
+	wp_enqueue_style('vsc-theme-fonts',get_template_directory_uri().'/css/fonts/fonts.css',array(),null);
 	wp_enqueue_style('vsc-header-style',get_template_directory_uri().'/css/header.css',array(),null);
+
+	if ( is_front_page() ) {
+		wp_enqueue_style('vsc-home-style',get_template_directory_uri().'/css/home.css',array('vsc-header-style'),null);
+		wp_enqueue_script( 'vsc-home', get_template_directory_uri() . '/js/home.js', array(), null, true );
+	}
 	}
 add_action( 'wp_enqueue_scripts', 'vsc_theme_scripts' );
 
@@ -132,13 +139,12 @@ add_action( 'wp_enqueue_scripts', 'vsc_theme_scripts' );
 add_action('wp_footer',function(){
 	wp_enqueue_style('vsc-mobile-style',get_template_directory_uri().'/css/mobile.css',array(),null);
 	wp_enqueue_style('vsc-theme-style',get_template_directory_uri().'/css/style.css',array(),null);
-	wp_enqueue_style('vsc-theme-fonts',get_template_directory_uri().'/css/fonts/fonts.css',array(),null);
 	//////////////// Slick Slider CSS ///////////////
 	// wp_enqueue_style('vsc-theme-slick',get_template_directory_uri().'/slick-slider/slick-theme.css',array(),null);
 		
 
 
-	wp_enqueue_script( 'vsc-theme-navigation', get_template_directory_uri() . '/js/navigation.js', array(), null, true );
+	wp_enqueue_script( 'vsc-theme-menu-mobile', get_template_directory_uri() . '/js/menu-mobile.js', array(), null, true );
 
 	wp_enqueue_script( 'vsc-theme-skip-link-focus-fix', get_template_directory_uri() . '/js/skip-link-focus-fix.js', array(), null, true );
 	
@@ -164,6 +170,11 @@ add_filter( 'script_loader_src', 'vc_remove_wp_ver_css_js', 9999 );
  * Implement the Custom Header feature.
  */
 require get_template_directory() . '/inc/custom-header.php';
+
+/**
+ * Liens du site et helpers d'affichage.
+ */
+require get_template_directory() . '/inc/site-links.php';
 
 /**
  * Custom template tags for this theme.

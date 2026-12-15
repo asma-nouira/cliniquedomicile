@@ -1,0 +1,75 @@
+.infos {
+  @include largeur(1399);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: u(35);
+  padding-block: u(107) u(108);
+
+  @include tablette { gap: 24px; }
+  @include mobile { grid-template-columns: minmax(0, 1fr); gap: 16px; width: auto; margin: 0; padding: 60px 20px 58px; }
+}
+
+.info {
+  min-height: u(917);
+  padding: u(46) u(32) u(57) u(62);
+  border-radius: u(25);
+  background-color: $bordures;
+
+  &__titre { @include texte(36, 44); min-height: u(88); margin-top: u(27); }
+  .photo { margin-top: u(26); aspect-ratio: 588 / 275; }
+  &__texte { @include texte(18, 24); margin-top: u(36); color: $texte-secondaire; }
+  &__liste {
+    @include texte(18, 24);
+    margin-top: u(16);
+    color: $texte-liste;
+    li {
+      position: relative;
+      padding-left: u(19);
+      &::before {
+        content: '';
+        position: absolute;
+        top: u(7.5);
+        left: 0;
+        width: u(7);
+        height: u(7);
+        border-radius: 50%;
+        background-color: $vert-citation;
+      }
+    }
+  }
+  &__cloture { @include texte(18); margin-top: u(16); min-height: u(44); color: $texte-liste; }
+  .btn { margin-top: u(25); }
+
+  &--tarifs {
+    padding-left: u(50);
+    padding-right: u(44);
+    background-color: $vert;
+    color: $blanc;
+    .info__texte { width: u(588); margin-left: u(10); color: $blanc; }
+    .btn { margin: u(30) 0 0 u(7); background-color: $fond; }
+    @include survol { .btn:hover { background-color: $vert-pale; } }
+  }
+
+  @include tablette {
+    &, &--tarifs { min-height: 0; padding: 32px 28px 40px; }
+    .btn { padding-inline: 22px; }
+    &--tarifs .info__texte { width: auto; }
+    &--tarifs .info__texte, &--tarifs .btn { margin-left: 0; }
+  }
+  @include mobile {
+    &, &--tarifs { min-height: 0; padding: 24px; border-radius: 24px; }
+    &--tarifs { padding-bottom: 44px; }
+    &__titre { min-height: 72px; margin-top: 16px; font-size: 28px; line-height: 36px; }
+    .photo { height: 220px; margin-top: 16px; aspect-ratio: auto; }
+    &__texte, &--tarifs &__texte { width: auto; margin: 16px 0 0; font-size: 16px; line-height: 22px; }
+    &__liste {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 22px;
+      li { padding-left: 24px; &::before { top: 10px; left: 11px; width: 3px; height: 3px; background-color: currentColor; } }
+    }
+    &__cloture { min-height: 0; margin-top: 16px; font-size: 16px; line-height: 22px; }
+    .btn, &--tarifs .btn { margin: 16px 0 0; }
+    &--territoire .btn { width: 100%; min-height: 64px; font-size: 14px; line-height: 20px; }
+  }
+}
