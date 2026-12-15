@@ -23,8 +23,8 @@ $vsc = vsc_accueil_valeurs( 'clientele', $args );
 			<?php vsc_accueil_bouton( $vsc['bouton'], $vsc['lien'], 'btn btn--vert clientele__bouton' ); ?>
 		</div>
 		<div class="clientele__photos">
-			<div class="photo" data-anim style="--i:1"><?php vsc_accueil_image( $vsc['image_1'], 'clientele-1', 480, 359, __( 'Une infirmière tient la main d’un homme âgé assis dans son salon.', 'vsc-theme' ) ); ?></div>
-			<div class="photo" data-anim style="--i:2"><?php vsc_accueil_image( $vsc['image_2'], 'clientele-2', 480, 359, __( 'Pose d’un pansement sur le bras d’un enfant.', 'vsc-theme' ) ); ?></div>
+			<div class="photo" data-anim style="--i:1"><?php vsc_accueil_image( $vsc['image_1'], 'infirmiere-tient-main-homme-age', 480, 359 ); ?></div>
+			<div class="photo" data-anim style="--i:2"><?php vsc_accueil_image( $vsc['image_2'], 'pansement-bras-enfant', 480, 359 ); ?></div>
 		</div>
 	</div>
 </section>

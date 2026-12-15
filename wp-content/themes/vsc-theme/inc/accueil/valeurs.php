@@ -6,6 +6,7 @@
  */
 
 require_once get_template_directory() . '/inc/accueil/champs.php';
+require_once get_template_directory() . '/inc/accueil/images.php';
 
 /**
  * Sections de l'accueil, dans l'ordre de la maquette.
@@ -118,19 +119,18 @@ function vsc_accueil_bouton( $texte, $lien, $classe, $label = '' ) {
  * Image choisie dans la médiathèque, sinon celle de la maquette.
  *
  * @param string $image   ID ou adresse de l'image choisie, ou vide.
- * @param string $nom     Nom de l'image par défaut (images/accueil).
+ * @param string $nom     Nom de l'image par défaut (inc/accueil/images.php).
  * @param int    $largeur Largeur affichée.
  * @param int    $hauteur Hauteur affichée.
- * @param string $alt     Texte alternatif de l'image par défaut.
  */
-function vsc_accueil_image( $image, $nom, $largeur, $hauteur, $alt ) {
+function vsc_accueil_image( $image, $nom, $largeur, $hauteur ) {
 	$html = vsc_accueil_image_choisie( $image, 'large', '(max-width: 767px) 100vw, ' . (int) $largeur . 'px' );
 
 	if ( $html ) {
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		return;
 	}
-	vsc_theme_image( $nom, $largeur, $hauteur, $alt );
+	vsc_theme_image( $nom, $largeur, $hauteur, vsc_accueil_images()[ $nom ]['alt'] );
 }
 
 /**
@@ -183,19 +183,12 @@ function vsc_accueil_images_visibles( $champs, $element ) {
 			continue;
 		}
 		$valeur = isset( $element[ $cle ] ) ? $element[ $cle ] : '';
-		if ( ! $valeur || ( is_array( $valeur ) && isset( $valeur['urls'] ) && ! $valeur['urls'] ) ) {
-			$element[ $cle ] = vsc_accueil_dossier_images() . $champ['maquette'] . '.webp';
+		$vide   = ! $valeur || ( is_array( $valeur ) && isset( $valeur['urls'] ) && ! $valeur['urls'] );
+		// Image du thème enregistrée avant l'import dans la médiathèque.
+		if ( $vide || false !== strpos( wp_json_encode( $valeur, JSON_UNESCAPED_SLASHES ), '/vsc-theme/images/accueil/' ) ) {
+			$element[ $cle ] = vsc_accueil_image_editeur( $champ['maquette'] );
 		}
 	}
 
 	return $element;
-}
-
-/**
- * Adresse du dossier des images de la maquette.
- *
- * @return string
- */
-function vsc_accueil_dossier_images() {
-	return get_template_directory_uri() . '/images/accueil/';
 }

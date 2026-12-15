@@ -22,10 +22,10 @@ $vsc = vsc_accueil_valeurs( 'equipe', $args );
 	</div>
 
 	<div class="equipe__collage">
-		<div class="bulle bulle--principale photo" data-anim="zoom"><?php vsc_accueil_image( $vsc['image'], 'equipe', 600, 600, __( 'Trois professionnels de la santé, dont une infirmière qui consulte un dossier.', 'vsc-theme' ) ); ?></div>
-		<div class="bulle bulle--1 photo" data-anim="zoom" style="--i:1"><?php vsc_accueil_image( $vsc['bulle_1'], 'cercle-1', 265, 265, __( 'Un couple avec un bébé lors d’une visite.', 'vsc-theme' ) ); ?></div>
-		<div class="bulle bulle--3 photo" data-anim="zoom" style="--i:2"><?php vsc_accueil_image( $vsc['bulle_3'], 'cercle-3', 200, 200, __( 'Un infirmier fait un bandage au bras d’une patiente.', 'vsc-theme' ) ); ?></div>
-		<div class="bulle bulle--4 photo" data-anim="zoom" style="--i:3"><?php vsc_accueil_image( $vsc['bulle_4'], 'cercle-4', 265, 265, __( 'Prise de la tension artérielle.', 'vsc-theme' ) ); ?></div>
-		<div class="bulle bulle--2 photo" data-anim="zoom" style="--i:4"><?php vsc_accueil_image( $vsc['bulle_2'], 'cercle-2', 220, 220, __( 'Une infirmière sourit à une dame âgée.', 'vsc-theme' ) ); ?></div>
+		<div class="bulle bulle--principale photo" data-anim="zoom"><?php vsc_accueil_image( $vsc['image'], 'equipe-professionnels-sante', 600, 600 ); ?></div>
+		<div class="bulle bulle--1 photo" data-anim="zoom" style="--i:1"><?php vsc_accueil_image( $vsc['bulle_1'], 'couple-avec-bebe-visite', 265, 265 ); ?></div>
+		<div class="bulle bulle--3 photo" data-anim="zoom" style="--i:2"><?php vsc_accueil_image( $vsc['bulle_3'], 'infirmier-bandage-bras-patiente', 200, 200 ); ?></div>
+		<div class="bulle bulle--4 photo" data-anim="zoom" style="--i:3"><?php vsc_accueil_image( $vsc['bulle_4'], 'prise-tension-arterielle', 265, 265 ); ?></div>
+		<div class="bulle bulle--2 photo" data-anim="zoom" style="--i:4"><?php vsc_accueil_image( $vsc['bulle_2'], 'infirmiere-sourit-dame-agee', 220, 220 ); ?></div>
 	</div>
 </section>

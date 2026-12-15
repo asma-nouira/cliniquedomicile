@@ -83,10 +83,14 @@ add_action( 'vcv:api', function ( $api ) {
 	$filtres->listen( 'vcv:frontend:head:extraOutput', function ( $sortie ) {
 		$donnees = array(
 			'accueil'  => home_url( '/' ),
-			'images'   => vsc_accueil_dossier_images(),
 			'sections' => array(),
 		);
 		foreach ( vsc_accueil_champs() as $section => $champs ) {
+			foreach ( $champs as $cle => $champ ) {
+				if ( ! empty( $champ['maquette'] ) ) {
+					$champs[ $cle ]['defaut'] = vsc_accueil_image_editeur( $champ['maquette'] );
+				}
+			}
 			$donnees['sections'][ $section ] = array(
 				'tag'    => vsc_accueil_tag( $section ),
 				'champs' => $champs,

@@ -6,8 +6,7 @@
  * lisent tous les deux ce fichier. Textes : document « Homepage finale approuvée ».
  *
  * Types : texte, paragraphe, image, lien, bascule, liste.
- * - image vide : image de la maquette. « maquette » est son fichier dans images/accueil,
- *   montré dans le champ de l'éditeur ;
+ * - image vide : image de la maquette. « maquette » est son nom dans inc/accueil/images.php ;
  * - lien : le défaut est une clé de vsc_theme_lien() ;
  * - liste : « title » est le nom imposé par Visual Composer pour le titre d'une ligne.
  *
@@ -23,8 +22,8 @@ function vsc_accueil_champs() {
 			'titre' => array( 'type' => 'paragraphe', 'libelle' => 'Titre principal (H1)', 'defaut' => __( 'Soins à domicile – grande région de Montréal et ailleurs au Québec', 'vsc-theme' ) ),
 			'bouton' => array( 'type' => 'texte', 'libelle' => 'Texte du bouton', 'defaut' => __( 'Découvrez nos services', 'vsc-theme' ) ),
 			'lien' => array( 'type' => 'lien', 'libelle' => 'Lien du bouton', 'defaut' => 'services' ),
-			'image' => array( 'type' => 'image', 'libelle' => 'Image de fond, ordinateur et tablette', 'maquette' => 'hero-1920', 'defaut' => '' ),
-			'image_mobile' => array( 'type' => 'image', 'libelle' => 'Image de fond, mobile (format vertical)', 'maquette' => 'hero-mobile-780', 'defaut' => '' ),
+			'image' => array( 'type' => 'image', 'libelle' => 'Image de fond, ordinateur et tablette', 'maquette' => 'professionnelle-sante-discute-avec-dame', 'defaut' => '' ),
+			'image_mobile' => array( 'type' => 'image', 'libelle' => 'Image de fond, mobile (format vertical)', 'maquette' => 'professionnelle-sante-souriante-mobile', 'defaut' => '' ),
 			'citation' => array( 'type' => 'paragraphe', 'libelle' => 'Citation sous la bannière', 'defaut' => __( 'Unir les expertises autour de vous et de vos proches, pour des soins coordonnés et évolutifs, là où vous êtes, à toute étape de votre vie', 'vsc-theme' ) ),
 		),
 		'clientele' => array(
@@ -51,8 +50,8 @@ function vsc_accueil_champs() {
 			),
 			'bouton' => array( 'type' => 'texte', 'libelle' => 'Texte du bouton', 'defaut' => __( 'Voir toutes les clientèles desservies', 'vsc-theme' ) ),
 			'lien' => array( 'type' => 'lien', 'libelle' => 'Lien du bouton', 'defaut' => 'clienteles' ),
-			'image_1' => array( 'type' => 'image', 'libelle' => 'Photo du haut', 'maquette' => 'clientele-1-480', 'defaut' => '' ),
-			'image_2' => array( 'type' => 'image', 'libelle' => 'Photo du bas', 'maquette' => 'clientele-2-480', 'defaut' => '' ),
+			'image_1' => array( 'type' => 'image', 'libelle' => 'Photo du haut', 'maquette' => 'infirmiere-tient-main-homme-age', 'defaut' => '' ),
+			'image_2' => array( 'type' => 'image', 'libelle' => 'Photo du bas', 'maquette' => 'pansement-bras-enfant', 'defaut' => '' ),
 		),
 		'services' => array(
 			'titre' => array( 'type' => 'texte', 'libelle' => 'Titre', 'defaut' => __( 'Découvrez nos services', 'vsc-theme' ) ),
@@ -109,11 +108,11 @@ function vsc_accueil_champs() {
 					array( 'title' => __( 'Formations obligatoires à jour (ex. RCR)', 'vsc-theme' ) ),
 				),
 			),
-			'image' => array( 'type' => 'image', 'libelle' => 'Photo centrale', 'maquette' => 'equipe-600', 'defaut' => '' ),
-			'bulle_1' => array( 'type' => 'image', 'libelle' => 'Photo ronde 1', 'maquette' => 'cercle-1-265', 'defaut' => '' ),
-			'bulle_2' => array( 'type' => 'image', 'libelle' => 'Photo ronde 2', 'maquette' => 'cercle-2-220', 'defaut' => '' ),
-			'bulle_3' => array( 'type' => 'image', 'libelle' => 'Photo ronde 3', 'maquette' => 'cercle-3-200', 'defaut' => '' ),
-			'bulle_4' => array( 'type' => 'image', 'libelle' => 'Photo ronde 4', 'maquette' => 'cercle-4-265', 'defaut' => '' ),
+			'image' => array( 'type' => 'image', 'libelle' => 'Photo centrale', 'maquette' => 'equipe-professionnels-sante', 'defaut' => '' ),
+			'bulle_1' => array( 'type' => 'image', 'libelle' => 'Photo ronde 1', 'maquette' => 'couple-avec-bebe-visite', 'defaut' => '' ),
+			'bulle_2' => array( 'type' => 'image', 'libelle' => 'Photo ronde 2', 'maquette' => 'infirmiere-sourit-dame-agee', 'defaut' => '' ),
+			'bulle_3' => array( 'type' => 'image', 'libelle' => 'Photo ronde 3', 'maquette' => 'infirmier-bandage-bras-patiente', 'defaut' => '' ),
+			'bulle_4' => array( 'type' => 'image', 'libelle' => 'Photo ronde 4', 'maquette' => 'prise-tension-arterielle', 'defaut' => '' ),
 		),
 		'recrutement' => array(
 			'diapos' => array(
@@ -177,7 +176,7 @@ function vsc_accueil_champs() {
 		'territoire' => array(
 			'etiquette' => array( 'type' => 'texte', 'libelle' => 'Territoire : étiquette', 'defaut' => __( 'Territoire', 'vsc-theme' ) ),
 			'titre' => array( 'type' => 'texte', 'libelle' => 'Territoire : titre', 'defaut' => __( 'Des soins là où vous êtes : où nous déplaçons-nous ?', 'vsc-theme' ) ),
-			'image' => array( 'type' => 'image', 'libelle' => 'Territoire : image', 'maquette' => 'carte-territoire-588', 'defaut' => '' ),
+			'image' => array( 'type' => 'image', 'libelle' => 'Territoire : image', 'maquette' => 'carte-grande-region-montreal', 'defaut' => '' ),
 			'texte' => array( 'type' => 'paragraphe', 'libelle' => 'Territoire : texte', 'defaut' => __( 'Nos services sont offerts dans la Grande Région de Montréal et se déploient progressivement ailleurs au Québec :', 'vsc-theme' ) ),
 			'regions' => array(
 				'type'    => 'liste',
@@ -199,7 +198,7 @@ function vsc_accueil_champs() {
 			'lien' => array( 'type' => 'lien', 'libelle' => 'Territoire : lien du bouton', 'defaut' => 'territoire' ),
 			'tarifs_etiquette' => array( 'type' => 'texte', 'libelle' => 'Tarifs : étiquette', 'defaut' => __( 'Tarifs', 'vsc-theme' ) ),
 			'tarifs_titre' => array( 'type' => 'texte', 'libelle' => 'Tarifs : titre', 'defaut' => __( 'Tarifs et crédit d\'impôt', 'vsc-theme' ) ),
-			'tarifs_image' => array( 'type' => 'image', 'libelle' => 'Tarifs : image', 'maquette' => 'tarifs-588', 'defaut' => '' ),
+			'tarifs_image' => array( 'type' => 'image', 'libelle' => 'Tarifs : image', 'maquette' => 'infirmiere-echange-dame-agee', 'defaut' => '' ),
 			'tarifs_texte' => array( 'type' => 'paragraphe', 'libelle' => 'Tarifs : texte', 'defaut' => __( 'Nos tarifs varient selon le type de service, la fréquence des visites et la durée du suivi requis. Nous prenons le temps de vous présenter des options claires avant de débuter, sans surprise. Si votre proche a 70 ans ou plus, certains services de soutien à domicile peuvent aussi être admissibles au crédit d\'impôt pour maintien à domicile des aînés, offert par le gouvernement du Québec. Nous vous invitons à valider votre admissibilité avec un comptable ou avec Revenu Québec.', 'vsc-theme' ) ),
 			'tarifs_bouton' => array( 'type' => 'texte', 'libelle' => 'Tarifs : texte du bouton', 'defaut' => __( 'En savoir plus sur nos tarifs', 'vsc-theme' ) ),
 			'tarifs_lien' => array( 'type' => 'lien', 'libelle' => 'Tarifs : lien du bouton', 'defaut' => 'tarifs' ),

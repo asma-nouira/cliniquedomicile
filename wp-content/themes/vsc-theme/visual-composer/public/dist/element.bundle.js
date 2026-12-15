@@ -65,9 +65,6 @@
 		}
 
 		function valeurInitiale( champ, defaut ) {
-			if ( 'image' === champ.type && champ.maquette && ! defaut ) {
-				return config.images + champ.maquette + '.webp';
-			}
 			if ( 'lien' === champ.type ) {
 				// « cle » : page visée par le lien automatique.
 				return { url: '', title: '', targetBlank: false, relNofollow: false, cle: defaut };
@@ -96,10 +93,10 @@
 		}
 
 		/**
-		 * Image de la maquette : envoyée vide, pour que le gabarit affiche ses versions légères.
+		 * Image du dossier du thème : envoyée vide, pour que le gabarit affiche ses versions légères.
 		 */
-		function imageMaquette( champ, url ) {
-			return !! champ.maquette && url.slice( - ( '/images/accueil/' + champ.maquette + '.webp' ).length ) === '/images/accueil/' + champ.maquette + '.webp';
+		function imageDuTheme( url ) {
+			return -1 !== url.indexOf( '/vsc-theme/images/accueil/' );
 		}
 
 		/**
@@ -131,7 +128,7 @@
 				} else if ( 'image' === champ.type ) {
 					image = valeur.urls ? valeur.urls[ 0 ] : Array.isArray( valeur ) ? valeur[ 0 ] : valeur;
 					url = image ? String( image.full || ( 'string' === typeof image ? image : '' ) ) : '';
-					resultat[ cle ] = image && image.id ? String( image.id ) : imageMaquette( champ, url ) ? '' : relatif( url );
+					resultat[ cle ] = image && image.id ? String( image.id ) : imageDuTheme( url ) ? '' : relatif( url );
 				} else {
 					resultat[ cle ] = valeur;
 				}
