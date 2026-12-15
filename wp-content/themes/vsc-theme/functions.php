@@ -126,8 +126,10 @@ function vsc_theme_scripts() {
 	// Chargé dans le <head> : contient les styles de l'accueil (sass/home/).
 	wp_enqueue_style('vsc-theme-style',get_template_directory_uri().'/css/style.css',array('vsc-header-style'),null);
 
-	if ( is_front_page() ) {
-		wp_enqueue_script( 'vsc-home', get_template_directory_uri() . '/js/home.js', array(), null, true );
+	// Enregistré partout : le shortcode [vsc_accueil] peut aussi en avoir besoin sur une autre page.
+	wp_register_script( 'vsc-home', get_template_directory_uri() . '/js/home.js', array(), null, true );
+	if ( is_front_page() || vsc_accueil_dans_editeur() ) {
+		wp_enqueue_script( 'vsc-home' );
 	}
 	}
 add_action( 'wp_enqueue_scripts', 'vsc_theme_scripts' );
@@ -176,6 +178,12 @@ require get_template_directory() . '/inc/custom-header.php';
  */
 require get_template_directory() . '/inc/site-links.php';
 require get_template_directory() . '/inc/seo-accueil.php';
+
+/**
+ * Accueil : textes par défaut, affichage et édition dans Visual Composer.
+ */
+require get_template_directory() . '/inc/accueil/valeurs.php';
+require get_template_directory() . '/inc/visual-composer.php';
 
 /**
  * Custom template tags for this theme.

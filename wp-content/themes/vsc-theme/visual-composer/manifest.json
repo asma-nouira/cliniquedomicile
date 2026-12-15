@@ -1,0 +1,100 @@
+{
+  "elements": {
+    "vscAccueilHero": {
+      "settings": {
+        "name": "Accueil – Bannière et citation",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/hero.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/hero.webp",
+        "metaDescription": "Section « Bannière et citation » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilClientele": {
+      "settings": {
+        "name": "Accueil – Clientèles",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/clientele.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/clientele.webp",
+        "metaDescription": "Section « Clientèles » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilServices": {
+      "settings": {
+        "name": "Accueil – Cartes de services",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/services.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/services.webp",
+        "metaDescription": "Section « Cartes de services » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilBande": {
+      "settings": {
+        "name": "Accueil – Bande défilante",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/bande.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/bande.webp",
+        "metaDescription": "Section « Bande défilante » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilEquipe": {
+      "settings": {
+        "name": "Accueil – Équipe",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/equipe.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/equipe.webp",
+        "metaDescription": "Section « Équipe » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilRecrutement": {
+      "settings": {
+        "name": "Accueil – Carrousel de recrutement",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/recrutement.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/recrutement.webp",
+        "metaDescription": "Section « Carrousel de recrutement » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilPartenaires": {
+      "settings": {
+        "name": "Accueil – Partenaires",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/partenaires.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/partenaires.webp",
+        "metaDescription": "Section « Partenaires » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilFonctionnement": {
+      "settings": {
+        "name": "Accueil – Étapes du fonctionnement",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/fonctionnement.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/fonctionnement.webp",
+        "metaDescription": "Section « Étapes du fonctionnement » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilTerritoire": {
+      "settings": {
+        "name": "Accueil – Territoire et tarifs",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/territoire.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/territoire.webp",
+        "metaDescription": "Section « Territoire et tarifs » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    },
+    "vscAccueilContact": {
+      "settings": {
+        "name": "Accueil – Appel à l’action",
+        "metaThumbnailUrl": "[publicPath]/../../apercus/contact.webp",
+        "metaPreviewUrl": "[publicPath]/../../apercus/contact.webp",
+        "metaDescription": "Section « Appel à l’action » de l’accueil. Textes, liens et images modifiables, design de la maquette conservé."
+      }
+    }
+  },
+  "categories": {
+    "Accueil – Clinique à domicile": {
+      "elements": [
+        "vscAccueilHero",
+        "vscAccueilClientele",
+        "vscAccueilServices",
+        "vscAccueilBande",
+        "vscAccueilEquipe",
+        "vscAccueilRecrutement",
+        "vscAccueilPartenaires",
+        "vscAccueilFonctionnement",
+        "vscAccueilTerritoire",
+        "vscAccueilContact"
+      ]
+    }
+  }
+}

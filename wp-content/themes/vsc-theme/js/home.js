@@ -3,16 +3,18 @@
  */
 ( function() {
 	var calme = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches,
-		elements = document.querySelectorAll( '[data-anim]' ),
+		// Dans Visual Composer, le contenu s'affiche sans attendre le défilement.
+		editeur = /[?&]vcv-editable=/.test( window.location.search ),
 		observateur;
+
+	// Visual Composer rappelle cette fonction après chaque section modifiée.
+	window.vscAccueilPret = demarrer;
 
 	function reveler( el ) {
 		el.classList.add( 'est-visible' );
 	}
 
-	if ( calme || ! ( 'IntersectionObserver' in window ) ) {
-		elements.forEach( reveler );
-	} else {
+	if ( ! calme && ! editeur && 'IntersectionObserver' in window ) {
 		observateur = new IntersectionObserver( function( entrees ) {
 			entrees.forEach( function( entree ) {
 				if ( entree.isIntersecting ) {
@@ -21,10 +23,33 @@
 				}
 			} );
 		}, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 } );
+	}
 
-		elements.forEach( function( el ) {
-			observateur.observe( el );
+	/**
+	 * Éléments pas encore préparés : dans l'éditeur, les sections arrivent une à une.
+	 *
+	 * @param {string} selecteur Sélecteur CSS.
+	 * @return {Element[]} Éléments à préparer.
+	 */
+	function nouveaux( selecteur ) {
+		return Array.prototype.filter.call( document.querySelectorAll( selecteur ), function( el ) {
+			var pret = el.vscPret;
+
+			el.vscPret = true;
+			return ! pret;
 		} );
+	}
+
+	function demarrer() {
+		nouveaux( '[data-anim]' ).forEach( function( el ) {
+			if ( observateur ) {
+				observateur.observe( el );
+			} else {
+				reveler( el );
+			}
+		} );
+		nouveaux( '[data-carrousel]' ).forEach( carrouselRecrutement );
+		nouveaux( '.services__liste' ).forEach( carrouselServices );
 	}
 
 	document.addEventListener( 'click', function( e ) {
@@ -42,7 +67,7 @@
 		}
 	} );
 
-	document.querySelectorAll( '[data-carrousel]' ).forEach( function( carrousel ) {
+	function carrouselRecrutement( carrousel ) {
 		var piste = carrousel.querySelector( '.recrutement__piste' ),
 			points = carrousel.querySelectorAll( '.recrutement__points button' ),
 			diapos = piste.children,
@@ -89,13 +114,20 @@
 		} );
 
 		aller( 0 );
-	} );
+	}
 
 	// Cartes de services : le doigt utilise le défilement natif, la souris passe par ici.
-	document.querySelectorAll( '.services__liste' ).forEach( function( liste ) {
+	function carrouselServices( liste ) {
 		var points = liste.parentNode.querySelectorAll( '.services__points button' ),
 			origine = 0,
 			minuterie;
+
+		if ( liste.children.length < 2 ) {
+			points.forEach( function( point ) {
+				point.hidden = true;
+			} );
+			return;
+		}
 
 		function pasCarte() {
 			return liste.children[ 1 ].offsetLeft - liste.children[ 0 ].offsetLeft;
@@ -157,7 +189,7 @@
 				allerCarte( cible );
 			}
 		} );
-	} );
+	}
 
 	/**
 	 * Indique le point actif d'un carrousel.
@@ -237,4 +269,6 @@
 			}
 		}, true );
 	}
+
+	demarrer();
 }() );

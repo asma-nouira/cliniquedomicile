@@ -1162,6 +1162,14 @@ body .wpcf7-mail-sent-ok {
   border-radius: calc(8 * var(--u));
   background-color: #E6E6E6;
 }
+.partenaires .partenaires__logo {
+  background: none;
+}
+.partenaires .partenaires__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 @media (max-width: 767px) {
   .partenaires {
     padding: 40px 0;
